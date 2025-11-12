@@ -1,0 +1,88 @@
+# ====================================
+# Configuration Base de Données MySQL
+# FICHIER D'EXEMPLE - À COPIER ET MODIFIER
+# ====================================
+
+# 1. Copier ce fichier:
+#    cp config/db_config.yaml.example config/db_config.yaml
+#
+# 2. Modifier avec vos vrais credentials
+#
+# 3. NE JAMAIS committer db_config.yaml (déjà dans .gitignore)
+
+database:
+  # Configuration de connexion
+  host: "localhost"
+  port: 3306
+  database: "openfoodfacts_dw"
+  user: "votre_utilisateur"  # ⚠️ À MODIFIER
+  password: "votre_mot_de_passe"  # ⚠️ À MODIFIER
+  
+  # Options JDBC
+  jdbc_url: "jdbc:mysql://localhost:3306/openfoodfacts_dw"
+  driver: "com.mysql.cj.jdbc.Driver"
+  
+  # Pool de connexions
+  connection_pool:
+    min_size: 2
+    max_size: 10
+    
+  # Options de performance
+  options:
+    useSSL: false
+    allowPublicKeyRetrieval: true
+    serverTimezone: "UTC"
+    rewriteBatchedStatements: true
+    cachePrepStmts: true
+    prepStmtCacheSize: 250
+    prepStmtCacheSqlLimit: 2048
+
+# --- Pour créer la base de données MySQL ---
+# Connectez-vous à MySQL:
+#   mysql -u root -p
+#
+# Puis exécutez:
+#   CREATE DATABASE openfoodfacts_dw CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+#   CREATE USER 'votre_utilisateur'@'localhost' IDENTIFIED BY 'votre_mot_de_passe';
+#   GRANT ALL PRIVILEGES ON openfoodfacts_dw.* TO 'votre_utilisateur'@'localhost';
+#   FLUSH PRIVILEGES;
+
+# --- Schéma des tables ---
+tables:
+  dimensions:
+    - dim_time
+    - dim_brand
+    - dim_category
+    - dim_country
+    - dim_product
+    
+  facts:
+    - fact_nutrition_snapshot
+    
+  metadata:
+    - etl_execution_log
+    - quality_metrics
+    
+# --- Stratégies de chargement ---
+load_strategies:
+  dim_time:
+    strategy: "truncate_insert"
+    
+  dim_brand:
+    strategy: "truncate_insert"
+    
+  dim_category:
+    strategy: "truncate_insert"
+    
+  dim_country:
+    strategy: "truncate_insert"
+    
+  dim_product:
+    strategy: "scd_type2"
+    natural_key: "code"
+    
+  fact_nutrition_snapshot:
+    strategy: "upsert"
+    unique_keys:
+      - product_sk
+      - time_sk

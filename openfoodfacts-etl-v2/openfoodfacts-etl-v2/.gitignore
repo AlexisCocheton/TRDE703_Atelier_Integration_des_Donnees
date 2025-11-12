@@ -1,0 +1,278 @@
+# ===================================
+# ETL OpenFoodFacts - .gitignore
+# ===================================
+
+# ===================================
+# ENVIRONNEMENTS VIRTUELS PYTHON
+# ===================================
+venv/
+env/
+ENV/
+.venv
+.env/
+virtualenv/
+
+# ===================================
+# FICHIERS PYTHON
+# ===================================
+# Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+
+# ===================================
+# DONNÉES (TRÈS IMPORTANT!)
+# ===================================
+
+# Fichiers CSV sources (peuvent être très gros)
+data/raw/*.csv
+data/raw/*.tsv
+data/raw/*.json
+data/raw/*.jsonl
+data/raw/*.gz
+data/raw/*.zip
+
+# Données Parquet générées
+data/bronze/*.parquet
+data/bronze/**/*.parquet
+data/silver/*.parquet
+data/silver/**/*.parquet
+data/gold/*.parquet
+data/gold/**/*.parquet
+
+# MAIS garder les .gitkeep pour maintenir la structure
+!data/raw/.gitkeep
+!data/bronze/.gitkeep
+!data/silver/.gitkeep
+!data/gold/.gitkeep
+!**/.gitkeep
+
+# ===================================
+# LOGS ET SORTIES
+# ===================================
+logs/*.log
+logs/*.txt
+logs/*.json
+*.log
+
+# Garder le dossier logs
+!logs/.gitkeep
+
+# ===================================
+# CONFIGURATION SENSIBLE
+# ===================================
+# Credentials de base de données
+config/db_config.yaml
+config/.env
+.env
+*.env
+
+# Garder les fichiers d'exemple
+!config/db_config.yaml.example
+!config/.env.example
+
+# Credentials divers
+secrets/
+credentials/
+*.key
+*.pem
+*.crt
+
+# ===================================
+# APACHE SPARK
+# ===================================
+spark-warehouse/
+metastore_db/
+derby.log
+*.db
+*.crc
+
+# Checkpoints Spark
+.spark-*/
+checkpoint/
+_SUCCESS
+
+# ===================================
+# JUPYTER NOTEBOOKS
+# ===================================
+.ipynb_checkpoints
+*.ipynb
+.jupyter/
+
+# ===================================
+# IDE ET ÉDITEURS
+# ===================================
+# VSCode
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+*.iml
+*.iws
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+.\#*
+
+# ===================================
+# SYSTÈME D'EXPLOITATION
+# ===================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+.directory
+.Trash-*/
+
+# ===================================
+# FICHIERS TEMPORAIRES
+# ===================================
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+.cache/
+temp/
+tmp/
+
+# ===================================
+# DOCUMENTATION BUILD
+# ===================================
+docs/_build/
+docs/.doctrees/
+site/
+_site/
+
+# ===================================
+# BASES DE DONNÉES LOCALES
+# ===================================
+*.sqlite
+*.sqlite3
+*.db
+
+# ===================================
+# ARCHIVES ET COMPRESSIONS
+# ===================================
+# Ignorer les archives sauf celles du projet
+*.tar.gz
+*.zip
+*.rar
+*.7z
+
+# Mais garder les archives de livraison si nécessaire
+!livraison/*.tar.gz
+!deliverables/*.zip
+
+# ===================================
+# RÉSULTATS ET EXPORTS
+# ===================================
+# Exports de données
+exports/*.csv
+exports/*.xlsx
+exports/*.json
+
+# Rapports générés
+reports/*.pdf
+reports/*.html
+
+# ===================================
+# FICHIERS DE SORTIE SPÉCIFIQUES
+# ===================================
+# Métriques de qualité (peuvent être volumineux)
+metrics/*.json
+quality_reports/*.csv
+
+# ===================================
+# DÉPENDANCES ET PACKAGES
+# ===================================
+# Node.js (si vous utilisez des outils JS)
+node_modules/
+package-lock.json
+
+# ===================================
+# NOTES PERSONNELLES
+# ===================================
+TODO.txt
+NOTES.md
+notes/
+brouillons/
+
+# ===================================
+# FICHIERS DE TEST VOLUMINEUX
+# ===================================
+# Échantillons de test locaux
+test_data/*.csv
+test_data/*.parquet
+
+# ===================================
+# MYSQL / POSTGRESQL DUMPS
+# ===================================
+*.sql
+dumps/
+backups/
+
+# Mais garder les scripts SQL du projet
+!sql/**/*.sql
+!sql/ddl/*.sql
+!sql/dml/*.sql
+!sql/queries/*.sql
+
+# ===================================
+# FIN DU .gitignore
+# ===================================
